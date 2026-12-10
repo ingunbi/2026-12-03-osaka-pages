@@ -1,0 +1,1107 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#f6f3ed">
+<title>오사카 여행 2026 · 시즌 2</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous">
+<script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous"></script>
+<style>
+:root{
+  --bg:#f8f7f2; --card:#fffdfa; --ink:#1e292d; --muted:#5d6567; --line:#dadeda;
+  --accent:#126171; --accent-soft:#e0eeed; --ok:#2f694a; --ok-soft:#e8eee3;
+  --warn:#855017; --warn-soft:#f9eddb; --chip:#eee9de;
+  --display:Georgia,"Times New Roman",serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#1a1b17; --card:#23241e; --ink:#f2eee4; --muted:#bebbb0; --line:#414137;
+    --accent:#ff9b83; --accent-soft:#3e2923; --ok:#9cc99f; --ok-soft:#27382a;
+    --warn:#f3b77b; --warn-soft:#3e2e20; --chip:#303128;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic",sans-serif;
+  line-height:1.6;font-size:16px;word-break:keep-all;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.wrap{width:min(1160px,calc(100% - 64px));margin-inline:auto}
+.masthead{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.masthead-inner{min-height:64px;display:flex;gap:16px;align-items:center;justify-content:space-between}
+.masthead a{color:var(--ink)}
+.brand{display:inline-flex;align-items:center;gap:9px;font-size:14px;font-weight:750;white-space:nowrap}
+.brand-mark{display:grid;place-items:center;width:29px;height:29px;border:1px solid var(--accent);border-radius:50%;color:var(--accent);font:italic 19px/1 var(--display)}
+.section-nav{display:flex;gap:clamp(12px,3vw,32px);align-items:center}
+.section-nav a{font-size:14px;font-weight:650;padding:12px 0;white-space:nowrap}
+.section-nav a:hover,.brand:hover{color:var(--accent)}
+.hero{display:grid;grid-template-columns:minmax(0,.93fr) minmax(0,1.07fr);gap:clamp(28px,6vw,90px);align-items:center;margin-block:30px 50px}
+.hero-copy{padding-block:14px}
+.hero-date span{display:inline-block;margin-left:12px}
+.hero-deck{max-width:30ch;margin:22px 0 0;font-size:clamp(15px,1.55vw,19px);line-height:1.75;color:var(--muted)}
+.hero-date{margin:0;padding:10px 0;border-block:1px solid var(--line);font-size:12px;letter-spacing:.075em;color:var(--muted);font-variant-numeric:tabular-nums}
+.hero h1{margin:20px 0 0;font-size:clamp(28px,3.3vw,45px);font-weight:760;line-height:1.15;letter-spacing:-.055em}
+.hero h1 span{display:block;color:var(--accent);font:400 clamp(83px,12vw,155px)/.84 var(--display);letter-spacing:-.085em;margin:0 0 15px}
+.hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-top:24px}
+.hero-cta{display:inline-flex;align-items:center;justify-content:space-between;gap:26px;min-height:45px;padding:8px 14px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);font-size:14px;font-weight:700}
+.hero-cta:hover{background:var(--bg);color:var(--ink);text-decoration:none}
+.hero-photo{position:relative;margin:0;min-width:0;background:var(--chip)}
+.hero-photo img{display:block;width:100%;height:clamp(340px,46vw,610px);object-fit:cover;object-position:center 53%}
+.hero-photo figcaption{position:absolute;right:0;bottom:0;padding:6px 11px;background:#25251fe6;color:#fff8ed;font-size:11px}
+main.wrap{padding-bottom:48px}
+.section-head{border-top:2px solid var(--ink);padding-top:16px;margin:40px 0 15px}
+.journal-head{margin-bottom:0}
+.journal-index{display:flex;gap:5px 20px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:14px 0;font-size:13px}
+.journal-index a{padding:3px 0;font-weight:700}
+.trip-log{margin:0;padding:0;list-style:none}
+.trip-log li+li{border-top:1px solid var(--line)}
+.journal-story{padding:clamp(25px,5vw,62px) 0;scroll-margin-top:78px}
+.journal-story-head{margin-bottom:clamp(14px,3vw,26px)}
+.journal-story-head time{color:var(--accent);font-size:13px;font-weight:750;white-space:nowrap}
+.journal-story-head span{margin-left:8px;color:var(--muted);font-size:13px}
+.journal-story h3{margin:9px 0 0;font-size:clamp(24px,4.1vw,47px);font-weight:650;line-height:1.15;letter-spacing:-.06em}
+.journal-spread{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(16px,5vw,60px);align-items:center}
+.journal-story figure{margin:0;min-width:0}
+.journal-story figure a{display:block;background:var(--chip)}
+.journal-story img{display:block;width:100%;height:auto;object-fit:cover}
+.journal-lead img{aspect-ratio:5 / 4;max-height:570px}
+#story-05 .journal-lead img{aspect-ratio:3 / 2}
+.journal-story figcaption{margin-top:5px;color:var(--muted);font-size:12px}
+.journal-prose{font-size:clamp(15px,1.6vw,19px);line-height:1.85;max-width:61ch}
+.journal-prose p{margin:0}
+.journal-prose p+p{margin-top:1em}
+.journal-photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(156px,100%),1fr));gap:18px 12px;margin-top:20px}
+.journal-photos img{aspect-ratio:4 / 5;max-height:260px}
+.journal-photo-group{margin-top:25px}
+.journal-photo-group h4{margin:0;padding-bottom:7px;border-bottom:1px solid var(--line);font-size:15px}
+.journal-photo-group .journal-photos{margin-top:12px}
+@media (max-width:650px){
+  .journal-spread{grid-template-columns:minmax(0,1fr)}
+  .journal-story{scroll-margin-top:62px}
+  .journal-photos{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+h2{font-size:clamp(23px,3vw,34px);line-height:1.2;margin:0;letter-spacing:-.045em}
+h3{font-size:17px;line-height:1.4;margin:20px 0 8px;letter-spacing:-.025em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:10px 0}
+.alert{border-radius:12px;padding:12px 14px;margin:10px 0;font-size:15px}
+.alert.warn{background:var(--warn-soft);color:var(--ink);border-left:4px solid var(--warn)}
+.alert.ok{background:var(--ok-soft);border-left:4px solid var(--ok)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+@media (min-width:560px){.grid.two{grid-template-columns:1fr 1fr}}
+.label{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.big{font-size:18px;font-weight:700}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td,th{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--muted);font-weight:600}
+details.day,section{scroll-margin-top:78px}
+.day-index{display:flex;gap:8px;overflow-x:auto;padding:3px 3px 8px;margin:0 -3px 10px}
+.day-index a{flex:0 0 auto;border:1px solid var(--line);color:var(--ink);background:var(--card);padding:7px 12px;font-size:14px;border-radius:5px}
+.day-index a.today{color:var(--accent);border-color:var(--accent);background:var(--accent-soft);font-weight:700}
+details.day{background:var(--card);border:1px solid var(--line);border-radius:8px;margin:10px 0;overflow:hidden}
+details.day.is-today{border-color:var(--accent)}
+details.day summary{list-style:none;cursor:pointer;padding:14px 16px;display:flex;gap:12px;align-items:center}
+details.day summary::-webkit-details-marker{display:none}
+details.day summary::after{content:"+";margin-left:auto;color:var(--accent);font-size:22px;line-height:1}
+details.day[open] summary::after{content:"−"}
+details.day summary:focus-visible{outline-offset:-3px}
+.date{flex:0 0 52px;text-align:center;border-right:1px solid var(--line);padding:3px 10px 3px 0;line-height:1.15}
+.date b{display:block;font:400 30px/1 var(--display);font-variant-numeric:lining-nums}
+.date span{font-size:12px;color:var(--muted)}
+.is-today .date,.is-today .date span{color:var(--accent)}
+.sum-title{font-weight:700}
+.sum-sub{font-size:13px;color:var(--muted)}
+.badge{display:inline-block;font-size:11px;font-weight:700;padding:2px 7px;border-radius:4px;background:var(--ok-soft);color:var(--ok);margin-left:6px;vertical-align:middle}
+.badge.gray{background:var(--chip);color:var(--muted)}
+.is-today .badge{background:var(--accent-soft);color:var(--accent)}
+.day-body{padding:0 16px 16px}
+.tl{list-style:none;margin:0;padding:0;border-left:2px solid var(--line);margin-left:8px}
+.tl li{position:relative;padding:0 0 14px 16px}
+.tl li::before{content:"";position:absolute;left:-7px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--card);border:2px solid var(--accent)}
+.tl .t{font-weight:700;font-size:14px;color:var(--accent);margin-right:6px}
+.map{display:inline-block;font-size:13px;margin-left:4px;white-space:nowrap}
+.route-dates{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-bottom:12px}
+.route-dates button{font:inherit;font-size:14px;line-height:1.2;color:var(--ink);background:var(--card);border:0;box-shadow:inset 0 -3px transparent;padding:9px 2px;min-height:47px;cursor:pointer;white-space:nowrap}
+.route-dates button small{display:block;color:var(--muted);font-size:11px;margin-top:4px}
+.route-dates button:hover,.route-dates button[aria-pressed="true"]{background:var(--accent-soft);color:var(--accent)}
+.route-dates button[aria-pressed="true"]{box-shadow:inset 0 -3px var(--accent);font-weight:750}
+.route-dates button:focus-visible{outline-offset:-3px}
+.route-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,320px);gap:12px}
+.route-visual{background:var(--card);border:1px solid var(--line);min-width:0}
+.visit-map{width:100%;height:clamp(345px,46vw,520px);background:#e6eeea;isolation:isolate}
+.visit-map.leaflet-container{font-family:inherit;font-size:13px}
+.visit-map .leaflet-popup-content{margin:12px 20px 12px 14px}
+.visit-map .leaflet-popup-content strong,.visit-map .leaflet-popup-content a{display:block}
+.visit-map .leaflet-popup-content a{margin-top:3px;color:#126171;text-decoration:underline}
+.visit-pin{display:grid;place-items:center;background:#187689;border:2px solid #fff;border-radius:50%;box-shadow:0 1px 5px #182e39a6}
+.visit-pin.is-selected{background:#174352;outline:2px solid #174352;outline-offset:1px}
+.visit-pin:focus-visible{outline:2px solid #174352;outline-offset:3px}
+.route-panel{background:var(--card);border:1px solid var(--line);padding:17px 18px;min-width:0}
+.route-panel h3{margin:0 0 9px;font-size:18px}
+.route-map [hidden]{display:none}
+.route-stops{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.route-stops.is-overview{max-height:min(48vh,440px);overflow-y:auto;padding:3px;scrollbar-gutter:stable}
+.route-stops button,.route-stops a{display:flex;width:100%;align-items:center;gap:9px;min-height:34px;text-align:start;padding:6px 8px;font:inherit;font-size:14px;color:var(--ink);background:none;border:0;border-radius:4px;cursor:pointer}
+.route-stops button::before,.route-stops a::before{content:"";height:8px;flex:0 0 8px;border-radius:50%;background:var(--accent)}
+.route-stops button:hover,.route-stops a:hover,.route-stops button[aria-pressed="true"]{color:var(--accent);background:var(--accent-soft)}
+.route-note{margin:0;padding:8px 12px;font-size:12px;color:var(--muted);border-top:1px solid var(--line)}
+@media (max-width:470px){
+  .route-dates{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .route-dates button:first-child{grid-column:1/-1}
+}
+.travel-details{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:0 clamp(24px,4vw,54px);align-items:start}
+.reference-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(24px,4vw,54px)}
+.stay{margin-top:10px;font-size:14px;color:var(--muted)}
+.stay b{color:var(--ink)}
+ul.check{list-style:none;padding:0;margin:0}
+ul.check li{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line)}
+ul.check li:last-child{border-bottom:0}
+ul.check input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--accent);flex:0 0 auto}
+ul.check label{flex:1}
+ul.check input:checked + label{color:var(--muted);text-decoration:line-through}
+.phrase{padding:10px 0;border-bottom:1px solid var(--line)}
+.phrase:last-child{border-bottom:0}
+.phrase .jp{font-size:17px;font-weight:600}
+.phrase .jp [lang="ja"]{word-break:normal}
+.phrase .pronunciation{font-size:15px;font-weight:650;color:var(--accent);margin-top:2px}
+.phrase .ko{font-size:14px;color:var(--muted)}
+button.copy{font:inherit;font-size:12px;border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:8px;padding:2px 8px;margin-left:6px;cursor:pointer}
+.voucher{border:2px solid var(--accent);border-radius:14px;padding:14px;margin:12px 0;background:var(--card)}
+.voucher .v-head{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted);font-weight:600}
+.voucher .v-hotel{font-size:18px;font-weight:700;margin:8px 0 6px;line-height:1.35}
+.voucher .v-hotel span{font-size:14px;font-weight:500;color:var(--muted)}
+.voucher th{width:34%;font-size:12px}
+.voucher .v-jp{background:var(--accent-soft);border-radius:10px;padding:10px 12px;margin:10px 0;font-size:17px;font-weight:600}
+.voucher .v-jp span{display:block;font-size:13px;font-weight:400;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding-top:15px;margin-top:38px;font-size:13px;color:var(--muted)}
+@media (max-width:780px){
+  .wrap{width:calc(100% - 40px)}
+  .route-layout,.travel-details,.reference-grid{grid-template-columns:minmax(0,1fr)}
+  .route-panel{padding:14px}
+}
+@media (max-width:600px){
+  .wrap{width:calc(100% - 32px)}
+  .masthead-inner{min-height:54px;gap:10px}
+  .brand{font-size:12px;gap:5px}
+  .brand-mark{width:23px;height:23px;font-size:16px}
+  .section-nav{gap:12px}
+  .section-nav a{font-size:12px}
+  .section-nav a.extra{display:none}
+  .hero{grid-template-columns:minmax(0,1fr);gap:14px;margin-block:17px 26px}
+  .hero-copy{padding:0}
+  .hero-date{padding:6px 0;font-size:11px}
+  .hero h1{margin-top:13px;font-size:25px}
+  .hero h1 span{font-size:clamp(67px,19vw,100px);margin-bottom:8px}
+  .hero-actions{margin-top:13px}
+  .hero-cta{min-height:41px}
+  .hero-photo img{height:clamp(240px,70vw,360px)}
+  .hero-deck{margin-top:13px}
+  .section-head{margin-top:27px;padding-top:12px}
+  details.day,section{scroll-margin-top:62px}
+}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap masthead-inner">
+    <a class="brand" href="#"><span class="brand-mark" aria-hidden="true">O</span>오사카 2026</a>
+    <nav class="section-nav" aria-label="주요 메뉴">
+      <a href="#trip-log">기록</a>
+      <a href="#route-map">지도</a>
+      <a href="#itinerary">일정</a>
+      <a href="#info">예약</a>
+      <a href="#check">준비 기록</a>
+      <a href="#phrases" class="extra">일본어</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <header class="hero">
+    <div class="hero-copy">
+      <p class="hero-date">2026.12.03–10 <span>오사카 · 나라 · 스이타 · 아리마 · 고베</span></p>
+      <h1><span lang="en">Osaka</span>오사카, 겨울의 빛</h1>
+      <p class="hero-deck">도톤보리의 밤에서 나라의 노을, 아리마의 온천 골목과 고베항까지. 간사이에서 보낸 8일을 사진과 글로 남겼다.</p>
+      <div class="hero-actions">
+        <a class="hero-cta" href="#trip-log">여행 일지 읽기 <span aria-hidden="true">↓</span></a>
+      </div>
+    </div>
+    <figure class="hero-photo">
+      <img src="assets/journal/05-dotonbori-night.webp" alt="네온사인 사이로 배가 지나는 도톤보리 강" width="631" height="1120" fetchpriority="high">
+      <figcaption>도톤보리 · 12월 5일 21:34</figcaption>
+    </figure>
+  </header>
+
+  <section id="trip-log" aria-labelledby="trip-log-heading">
+    <div class="section-head journal-head"><h2 id="trip-log-heading">오사카 여행 일지</h2></div>
+    <nav class="journal-index" aria-label="일지 날짜 이동">
+      <a href="#story-03">12/3 목</a>
+      <a href="#story-04">12/4 금</a>
+      <a href="#story-05">12/5 토</a>
+      <a href="#story-06">12/6 일</a>
+      <a href="#story-07">12/7 월</a>
+      <a href="#story-08">12/8 화</a>
+      <a href="#story-09">12/9 수</a>
+      <a href="#story-10">12/10 목</a>
+    </nav>
+    <ol class="trip-log">
+      <li>
+        <article class="journal-story" id="story-03">
+          <header class="journal-story-head">
+            <time datetime="2026-12-03">12/3 목</time>
+            <span>인천 → 간사이공항</span>
+            <h3>밤 비행기의 창밖에서 간사이까지</h3>
+          </header>
+          <div class="journal-spread">
+            <div class="journal-lead"><figure><a href="assets/journal/03-flight-night.webp"><img src="assets/journal/03-flight-night.webp" alt="비행기에서 내려다본 도시의 불빛" width="840" height="1120" loading="lazy" decoding="async"></a><figcaption>21:20 · 비행기 창밖</figcaption></figure></div>
+            <div class="journal-prose">
+              <p>인천에서 비행기에 오르자 창 너머로 계류장의 불빛이 보였다. 도시를 떠난 뒤에는 차들이 달리는 도로가 가느다란 빛의 선처럼 보였다.</p>
+              <p>밤 11시가 넘어 간사이공항 수하물 벨트 앞에 섰다. 캐리어를 찾아 조명이 켜진 긴 통로를 걸었다. 난바 숙소에는 늦게 도착한다고 미리 연락해 뒀고, 오사카의 첫 골목 사진은 자정을 넘겨 찍었다.</p>
+            </div>
+          </div>
+          <div class="journal-photo-group">
+            <h4>인천에서 이륙</h4>
+            <div class="journal-photos">
+              <figure><a href="assets/journal/03-airport-apron.webp"><img src="assets/journal/03-airport-apron.webp" alt="비행기 창밖의 인천공항 계류장" width="930" height="1240" loading="lazy" decoding="async"></a><figcaption>20:44 · 비행기 창밖의 인천공항 계류장</figcaption></figure>
+              <figure><a href="assets/journal/03-cabin-window.webp"><img src="assets/journal/03-cabin-window.webp" alt="휴대전화에 담은 비행기 창밖" width="930" height="1240" loading="lazy" decoding="async"></a><figcaption>20:44 · 휴대전화에 담은 비행기 창밖</figcaption></figure>
+              <figure><a href="assets/journal/03-inflight-grid.webp"><img src="assets/journal/03-inflight-grid.webp" alt="창 아래 펼쳐진 도시의 불빛" width="697" height="1240" loading="lazy" decoding="async"></a><figcaption>21:20 · 창 아래 펼쳐진 도시의 불빛 · 영상에서</figcaption></figure>
+              <figure><a href="assets/journal/03-inflight-lights.webp"><img src="assets/journal/03-inflight-lights.webp" alt="멀어지는 도시의 야경" width="697" height="1240" loading="lazy" decoding="async"></a><figcaption>21:21 · 멀어지는 도시의 야경 · 영상에서</figcaption></figure>
+              <figure><a href="assets/journal/03-cabin-seat.webp"><img src="assets/journal/03-cabin-seat.webp" alt="기내 좌석에서 남긴 장면" width="697" height="1240" loading="lazy" decoding="async"></a><figcaption>21:22 · 기내 좌석에서 남긴 장면 · 영상에서</figcaption></figure>
+            </div>
+          </div>
+          <div class="journal-photo-group">
+            <h4>간사이 도착</h4>
+            <div class="journal-photos">
+              <figure><a href="assets/journal/03-baggage-first.webp"><img src="assets/journal/03-baggage-first.webp" alt="간사이공항 수하물 벨트 앞" width="930" height="1240" loading="lazy" decoding="async"></a><figcaption>23:18 · 간사이공항 수하물 벨트 앞</figcaption></figure>
+              <figure><a href="assets/journal/03-baggage-belt.webp"><img src="assets/journal/03-baggage-belt.webp" alt="수하물 벨트 옆에서" width="930" height="1240" loading="lazy" decoding="async"></a><figcaption>23:18 · 수하물 벨트 옆에서</figcaption></figure>
+              <figure><a href="assets/journal/03-baggage-pose.webp"><img src="assets/journal/03-baggage-pose.webp" alt="캐리어를 놓고 찍은 도착 기념사진" width="930" height="1240" loading="lazy" decoding="async"></a><figcaption>23:18 · 캐리어를 놓고 찍은 도착 기념사진</figcaption></figure>
+              <figure><a href="assets/journal/03-baggage-smile.webp"><img src="assets/journal/03-baggage-smile.webp" alt="간사이에 도착한 밤의 표정" width="930" height="1240" loading="lazy" decoding="async"></a><figcaption>23:19 · 간사이에 도착한 밤의 표정</figcaption></figure>
+              <figure><a href="assets/journal/03-baggage-ready.webp"><img src="assets/journal/03-baggage-ready.webp" alt="공항 통로로 나가기 직전" width="930" height="1240" loading="lazy" decoding="async"></a><figcaption>23:19 · 공항 통로로 나가기 직전</figcaption></figure>
+            </div>
+          </div>
+          <div class="journal-photo-group">
+            <h4>공항 통로와 밤 이동</h4>
+            <div class="journal-photos">
+              <figure><a href="assets/journal/03-kansai-arrival.webp"><img src="assets/journal/03-kansai-arrival.webp" alt="간사이공항의 무빙워크와 천장 장식" width="840" height="1120" loading="lazy" decoding="async"></a><figcaption>23:28 · 간사이공항</figcaption></figure>
+              <figure><a href="assets/journal/03-terminal-lights.webp"><img src="assets/journal/03-terminal-lights.webp" alt="공항 통로 조명 아래에서" width="930" height="1240" loading="lazy" decoding="async"></a><figcaption>23:28 · 공항 통로 조명 아래에서</figcaption></figure>
+              <figure><a href="assets/journal/03-terminal-walkway.webp"><img src="assets/journal/03-terminal-walkway.webp" alt="무빙워크 옆에서 남긴 도착 사진" width="930" height="1240" loading="lazy" decoding="async"></a><figcaption>23:28 · 무빙워크 옆에서 남긴 도착 사진</figcaption></figure>
+              <figure><a href="assets/journal/03-terminal-walk.webp"><img src="assets/journal/03-terminal-walk.webp" alt="캐리어와 함께 공항 통로를 걷는 모습" width="930" height="1240" loading="lazy" decoding="async"></a><figcaption>23:28 · 캐리어와 함께 공항 통로를 걷는 모습</figcaption></figure>
+              <figure><a href="assets/journal/03-late-transit.webp"><img src="assets/journal/03-late-transit.webp" alt="공항을 나선 뒤 늦은 밤 이동 중" width="930" height="1240" loading="lazy" decoding="async"></a><figcaption>23:54 · 공항을 나선 뒤 늦은 밤 이동 중</figcaption></figure>
+            </div>
+          </div>
+        </article>
+      </li>
+      <li>
+        <article class="journal-story" id="story-04">
+          <header class="journal-story-head">
+            <time datetime="2026-12-04">12/4 금</time>
+            <span>난바 → 우메다 → 오사카 베이</span>
+            <h3>전시장 밖의 푸른 바다, 우메다의 크리스마스</h3>
+          </header>
+          <div class="journal-spread">
+            <div class="journal-lead"><figure><a href="assets/journal/04-waldorf-sunset.webp"><img src="assets/journal/04-waldorf-sunset.webp" alt="높은 빌딩 사이로 해가 지는 오사카" width="631" height="1120" loading="lazy" decoding="async"></a><figcaption>16:38 · 왈도르프 창가의 노을</figcaption></figure></div>
+            <div class="journal-prose">
+              <p>자정이 지난 난바에서 캐리어를 끌고 골목을 걸었다. 늦은 오전, 우메다의 왈도르프에 들어서니 로비 조명 아래로 둥근 벽이 이어졌다. 객실과 라운지의 큰 창으로는 오사카 시내가 보였다.</p>
+              <p>오후에는 인텍스 오사카에서 RoboNext를 관람했다. 전시장 지도대로 부스를 돌며 시연 장비를 보고, 밖으로 나와 오사카 베이 난간 옆에 잠시 섰다. 우메다로 돌아왔을 땐 왈도르프 창밖으로 해가 내려가고 있었다.</p>
+              <p>저녁엔 스카이빌딩 아래 크리스마스 마켓의 파란 트리를 봤다. 고기가 레일을 타고 오는 야키니쿠집에서 저녁을 먹고, 한큐 멘즈 앞에서 노래하던 거리 공연자를 만났다.</p>
+            </div>
+          </div>
+          <div class="journal-photo-group">
+            <h4>난바에서 우메다로</h4>
+            <div class="journal-photos">
+              <figure><a href="assets/journal/04-namba-after-midnight.webp"><img src="assets/journal/04-namba-after-midnight.webp" alt="자정이 지난 난바에서 캐리어를 끌고 횡단보도 앞에 선 모습" width="960" height="1280" loading="lazy" decoding="async"></a><figcaption>00:54 · 자정이 지난 난바</figcaption></figure>
+              <figure><a href="assets/journal/04-waldorf-exterior.webp"><img src="assets/journal/04-waldorf-exterior.webp" alt="올려다본 왈도르프 아스토리아의 유리 외벽" width="721" height="1280" loading="lazy" decoding="async"></a><figcaption>11:52 · 우메다 왈도르프 아스토리아</figcaption></figure>
+              <figure><a href="assets/journal/04-waldorf-lobby.webp"><img src="assets/journal/04-waldorf-lobby.webp" alt="원형 조명과 곡선 벽이 있는 왈도르프 실내" width="721" height="1280" loading="lazy" decoding="async"></a><figcaption>11:57 · 호텔 로비</figcaption></figure>
+              <figure><a href="assets/journal/04-waldorf-room.webp"><img src="assets/journal/04-waldorf-room.webp" alt="오사카 시내가 보이는 호텔 객실의 창가" width="960" height="1280" loading="lazy" decoding="async"></a><figcaption>12:06 · 객실 창가</figcaption></figure>
+              <figure><a href="assets/journal/04-waldorf-lounge.webp"><img src="assets/journal/04-waldorf-lounge.webp" alt="높은 창과 테이블이 보이는 호텔 라운지" width="1280" height="721" loading="lazy" decoding="async"></a><figcaption>12:22 · 창이 큰 호텔 라운지</figcaption></figure>
+            </div>
+          </div>
+          <div class="journal-photo-group">
+            <h4>인텍스 오사카와 오사카 베이</h4>
+            <div class="journal-photos">
+              <figure><a href="assets/journal/04-intex-floor-map.webp"><img src="assets/journal/04-intex-floor-map.webp" alt="인텍스 오사카 전시장 구역이 그려진 행사 안내도" width="1280" height="721" loading="lazy" decoding="async"></a><figcaption>13:33 · 인텍스 오사카 행사 안내도</figcaption></figure>
+              <figure><a href="assets/journal/04-robonext-sign.webp"><img src="assets/journal/04-robonext-sign.webp" alt="RoboNext 행사명이 보이는 전시장 입구 표지" width="721" height="1280" loading="lazy" decoding="async"></a><figcaption>14:02 · RoboNext 입구</figcaption></figure>
+              <figure><a href="assets/journal/04-robonext.webp"><img src="assets/journal/04-robonext.webp" alt="초록색과 파란색 통로가 이어지는 전시장" width="631" height="1120" loading="lazy" decoding="async"></a><figcaption>14:02 · 인텍스 오사카 RoboNext</figcaption></figure>
+              <figure><a href="assets/journal/04-robonext-exhibit.webp"><img src="assets/journal/04-robonext-exhibit.webp" alt="RoboNext 전시 부스의 시연 장비" width="721" height="1280" loading="lazy" decoding="async"></a><figcaption>14:13 · RoboNext 전시 부스</figcaption></figure>
+              <figure><a href="assets/journal/04-osaka-bay.webp"><img src="assets/journal/04-osaka-bay.webp" alt="맑은 하늘 아래 난간 너머로 보이는 오사카 베이 물가" width="960" height="1280" loading="lazy" decoding="async"></a><figcaption>14:56 · 전시를 나와 오사카 베이</figcaption></figure>
+            </div>
+          </div>
+          <div class="journal-photo-group">
+            <h4>트리에 불이 켜진 저녁</h4>
+            <div class="journal-photos">
+              <figure><a href="assets/journal/04-waldorf-wreath.webp"><img src="assets/journal/04-waldorf-wreath.webp" alt="커다란 리스와 크리스마스트리로 꾸민 호텔 창가" width="960" height="1280" loading="lazy" decoding="async"></a><figcaption>16:32 · 왈도르프 크리스마스 장식</figcaption></figure>
+              <figure><a href="assets/journal/04-umeda-market-arch.webp"><img src="assets/journal/04-umeda-market-arch.webp" alt="밤에 불이 켜진 우메다 크리스마스 마켓 입구" width="721" height="1280" loading="lazy" decoding="async"></a><figcaption>18:48 · 크리스마스 마켓 입구</figcaption></figure>
+              <figure><a href="assets/journal/04-umeda-tree.webp"><img src="assets/journal/04-umeda-tree.webp" alt="파란 조명과 별 장식으로 꾸민 크리스마스트리" width="631" height="1120" loading="lazy" decoding="async"></a><figcaption>18:54 · 우메다 스카이빌딩</figcaption></figure>
+              <figure><a href="assets/journal/04-yakiniku.webp"><img src="assets/journal/04-yakiniku.webp" alt="레일과 주문 화면이 있는 야키니쿠 식탁" width="631" height="1120" loading="lazy" decoding="async"></a><figcaption>19:58 · 우메다에서 야키니쿠</figcaption></figure>
+              <figure><a href="assets/journal/04-hankyu-street-music.webp"><img src="assets/journal/04-hankyu-street-music.webp" alt="한큐 멘즈 앞 크리스마스 조명을 배경으로 노래하는 거리 공연자" width="721" height="1280" loading="lazy" decoding="async"></a><figcaption>21:25 · 한큐 멘즈 앞 거리 공연</figcaption></figure>
+            </div>
+          </div>
+        </article>
+      </li>
+      <li>
+        <article class="journal-story" id="story-05">
+          <header class="journal-story-head">
+            <time datetime="2026-12-05">12/5 토</time>
+            <span>신사이바시 → 나라 → 도톤보리</span>
+            <h3>사슴이 길을 건너고, 지붕 위로 해가 졌다</h3>
+          </header>
+          <div class="journal-spread">
+            <div class="journal-lead"><figure><a href="assets/journal/05-nigatsudo.webp"><img src="assets/journal/05-nigatsudo.webp" alt="늦은 오후 햇빛을 받은 니가쓰도의 목조 무대" width="1440" height="810" loading="lazy" decoding="async"></a><figcaption>16:00 · 도다이지 니가쓰도</figcaption></figure></div>
+            <div class="journal-prose">
+              <p>왈도르프 객실 창가에서 조식을 먹고 큐베 J2에 들렀다. 오후에 나라에 닿자 길가에서 사슴을 마주쳤다. 공원에서는 한 마리 곁에 쪼그려 앉아 사진을 찍고, 도다이지 난다이몬의 커다란 목조 수호상 앞에도 멈춰 섰다.</p>
+              <p>붉은 단풍길을 걸어 니가쓰도에 오르니 기와지붕 너머로 해가 지고 있었다. 오사카로 돌아왔을 때는 가로수에 불이 들어와 있었다. 저녁을 철판 앞에서 먹고, 도톤보리 강으로 내려가 간판 불빛 사이를 지나가는 배를 봤다.</p>
+            </div>
+          </div>
+          <div class="journal-photo-group">
+            <h4>오사카에서 나라로</h4>
+            <div class="journal-photos">
+              <figure><a href="assets/journal/05-waldorf-breakfast.webp"><img src="assets/journal/05-waldorf-breakfast.webp" alt="오사카 도심을 바라보는 객실 창가의 조식" width="631" height="1120" loading="lazy" decoding="async"></a><figcaption>10:22 · 왈도르프에서 조식</figcaption></figure>
+              <figure><a href="assets/journal/05-osaka-station.webp"><img src="assets/journal/05-osaka-station.webp" alt="캐리어를 들고 오사카 역에서" width="930" height="1240" loading="lazy" decoding="async"></a><figcaption>12:35 · 캐리어를 들고 오사카 역에서</figcaption></figure>
+              <figure><a href="assets/journal/05-cuvee-facade.webp"><img src="assets/journal/05-cuvee-facade.webp" alt="신사이바시에서 본 큐베 J2의 유리 외벽" width="930" height="1240" loading="lazy" decoding="async"></a><figcaption>12:59 · 신사이바시에서 본 큐베 J2의 유리 외벽</figcaption></figure>
+            </div>
+          </div>
+          <div class="journal-photo-group">
+            <h4>사슴과 도다이지</h4>
+            <div class="journal-photos">
+              <figure><a href="assets/journal/05-first-deer.webp"><img src="assets/journal/05-first-deer.webp" alt="나라공원 길에서 처음 마주친 사슴" width="698" height="1240" loading="lazy" decoding="async"></a><figcaption>14:16 · 나라공원 길에서 처음 마주친 사슴</figcaption></figure>
+              <figure><a href="assets/journal/05-todaiji-gate.webp"><img src="assets/journal/05-todaiji-gate.webp" alt="도다이지 난다이몬의 목조 기둥과 현판" width="631" height="1120" loading="lazy" decoding="async"></a><figcaption>14:59 · 도다이지 난다이몬</figcaption></figure>
+              <figure><a href="assets/journal/05-todaiji-guardian.webp"><img src="assets/journal/05-todaiji-guardian.webp" alt="난다이몬 안의 목조 수호상" width="698" height="1240" loading="lazy" decoding="async"></a><figcaption>15:00 · 난다이몬 안의 목조 수호상</figcaption></figure>
+              <figure><a href="assets/journal/05-nara-deer.webp"><img src="assets/journal/05-nara-deer.webp" alt="나라공원에서 사슴 곁에 쪼그려 앉은 모습" width="840" height="1120" loading="lazy" decoding="async"></a><figcaption>15:26 · 나라공원</figcaption></figure>
+              <figure><a href="assets/journal/05-temple-maples.webp"><img src="assets/journal/05-temple-maples.webp" alt="도다이지 주변의 붉은 단풍길" width="930" height="1240" loading="lazy" decoding="async"></a><figcaption>15:36 · 도다이지 주변의 붉은 단풍길</figcaption></figure>
+              <figure><a href="assets/journal/05-deer-path.webp"><img src="assets/journal/05-deer-path.webp" alt="공원 길로 모여든 사슴들" width="930" height="1240" loading="lazy" decoding="async"></a><figcaption>15:50 · 공원 길로 모여든 사슴들</figcaption></figure>
+              <figure><a href="assets/journal/05-nigatsudo-eaves.webp"><img src="assets/journal/05-nigatsudo-eaves.webp" alt="니가쓰도 처마 밑으로 내려다본 나라" width="698" height="1240" loading="lazy" decoding="async"></a><figcaption>16:08 · 니가쓰도 처마 밑으로 내려다본 나라</figcaption></figure>
+              <figure><a href="assets/journal/05-nara-sunset.webp"><img src="assets/journal/05-nara-sunset.webp" alt="니가쓰도 난간에서 바라본 주황빛 노을" width="631" height="1120" loading="lazy" decoding="async"></a><figcaption>16:08 · 니가쓰도에서 본 노을</figcaption></figure>
+            </div>
+          </div>
+          <div class="journal-photo-group">
+            <h4>오사카로 돌아온 저녁</h4>
+            <div class="journal-photos">
+              <figure><a href="assets/journal/05-osaka-illumination.webp"><img src="assets/journal/05-osaka-illumination.webp" alt="오사카에 돌아와 본 가로수 조명" width="698" height="1240" loading="lazy" decoding="async"></a><figcaption>18:12 · 오사카에 돌아와 본 가로수 조명</figcaption></figure>
+              <figure><a href="assets/journal/05-teppan.webp"><img src="assets/journal/05-teppan.webp" alt="요리를 굽기 전 철판 곁의 재료와 그릇" width="960" height="1280" loading="lazy" decoding="async"></a><figcaption>20:25 · 철판 저녁</figcaption></figure>
+              <figure><a href="assets/journal/05-dotonbori-night.webp"><img src="assets/journal/05-dotonbori-night.webp" alt="네온 간판 사이 도톤보리 강을 지나는 배" width="631" height="1120" loading="lazy" decoding="async"></a><figcaption>21:34 · 도톤보리 강변</figcaption></figure>
+              <figure><a href="assets/journal/05-dotonbori-snack.webp"><img src="assets/journal/05-dotonbori-snack.webp" alt="도톤보리 강변의 간식" width="698" height="1240" loading="lazy" decoding="async"></a><figcaption>21:49 · 도톤보리 강변의 간식</figcaption></figure>
+            </div>
+          </div>
+        </article>
+      </li>
+      <li>
+        <article class="journal-story" id="story-06">
+          <header class="journal-story-head">
+            <time datetime="2026-12-06">12/6 일</time>
+            <span>오사카 → 스이타 → 신사이바시</span>
+            <h3>골대 뒤에서 흔들리던 파란 깃발</h3>
+          </header>
+          <div class="journal-spread">
+            <div class="journal-lead"><figure><a href="assets/journal/06-gamba-supporters.webp"><img src="assets/journal/06-gamba-supporters.webp" alt="감바 오사카 홈 관중석에서 펼쳐진 깃발" width="631" height="1120" loading="lazy" decoding="async"></a><figcaption>14:35 · 감바 오사카 서포터석</figcaption></figure></div>
+            <div class="journal-prose">
+              <p>점심을 먹고 스이타로 향했다. 파나소닉 스타디움 앞에서는 맥주잔을 들고 한 컷을 남겼다. 감바 오사카와 요코하마 F. 마리노스의 킥오프 전부터 홈 서포터석 뒤로 파란 깃발이 흔들렸다.</p>
+              <p>경기 중엔 전광판에 핸드볼을 확인하는 VAR 화면이 떴다. 파란색과 검은색 줄무늬 유니폼을 입고 머플러를 펼쳐 기념사진을 찍었다. 밖으로 나오니 엑스포시티 관람차에 보라색과 초록색 불이 켜져 있었다.</p>
+              <p>신사이바시의 아파트먼트 호텔 11로 옮긴 뒤에는 동네 라멘집에 들렀다. 따뜻한 라멘 한 그릇과 교자로 경기 날을 마쳤다.</p>
+            </div>
+          </div>
+          <div class="journal-photo-group">
+            <h4>킥오프를 기다리며</h4>
+            <div class="journal-photos">
+              <figure><a href="assets/journal/06-pre-match-lunch.webp"><img src="assets/journal/06-pre-match-lunch.webp" alt="경기장으로 가기 전 점심 한 그릇" width="1240" height="698" loading="lazy" decoding="async"></a><figcaption>12:56 · 경기장으로 가기 전 점심 한 그릇</figcaption></figure>
+              <figure><a href="assets/journal/06-suita-stairs.webp"><img src="assets/journal/06-suita-stairs.webp" alt="엑스포시티 쪽 계단과 경기장 가는 길" width="698" height="1240" loading="lazy" decoding="async"></a><figcaption>13:23 · 엑스포시티 쪽 계단과 경기장 가는 길</figcaption></figure>
+              <figure><a href="assets/journal/06-stadium-arrival.webp"><img src="assets/journal/06-stadium-arrival.webp" alt="구름 낀 날 경기장 입구로 모이는 관중" width="721" height="1280" loading="lazy" decoding="async"></a><figcaption>13:37 · 파나소닉 스타디움 스이타</figcaption></figure>
+              <figure><a href="assets/journal/06-stadium-beer.webp"><img src="assets/journal/06-stadium-beer.webp" alt="경기장 앞에서 든 맥주 잔" width="697" height="1240" loading="lazy" decoding="async"></a><figcaption>13:56 · 경기장 앞에서 든 맥주 잔</figcaption></figure>
+              <figure><a href="assets/journal/06-stadium-gate.webp"><img src="assets/journal/06-stadium-gate.webp" alt="파나소닉 스타디움 아래 입장 동선" width="698" height="1240" loading="lazy" decoding="async"></a><figcaption>14:08 · 파나소닉 스타디움 아래 입장 동선</figcaption></figure>
+              <figure><a href="assets/journal/06-pitch-view.webp"><img src="assets/journal/06-pitch-view.webp" alt="관중석에서 처음 내려다본 경기장" width="698" height="1240" loading="lazy" decoding="async"></a><figcaption>14:11 · 관중석에서 처음 내려다본 경기장</figcaption></figure>
+            </div>
+          </div>
+          <div class="journal-photo-group">
+            <h4>파란 관중석과 유니폼</h4>
+            <div class="journal-photos">
+              <figure><a href="assets/journal/06-gamba-var.webp"><img src="assets/journal/06-gamba-var.webp" alt="핸드볼 여부를 확인 중이라는 전광판" width="631" height="1120" loading="lazy" decoding="async"></a><figcaption>15:50 · 경기 중 VAR</figcaption></figure>
+              <figure><a href="assets/journal/06-gamba-scarf.webp"><img src="assets/journal/06-gamba-scarf.webp" alt="경기장 통로에서 펼친 감바 오사카 머플러" width="960" height="1280" loading="lazy" decoding="async"></a><figcaption>16:15 · 감바 오사카 머플러</figcaption></figure>
+              <figure><a href="assets/journal/06-gamba-number-seven.webp"><img src="assets/journal/06-gamba-number-seven.webp" alt="관중석에서 본 7번 감바 유니폼" width="930" height="1240" loading="lazy" decoding="async"></a><figcaption>16:17 · 관중석에서 본 7번 감바 유니폼</figcaption></figure>
+              <figure><a href="assets/journal/06-gamba-kit.webp"><img src="assets/journal/06-gamba-kit.webp" alt="경기장을 배경으로 찍은 파랑과 검정 줄무늬 유니폼" width="960" height="1280" loading="lazy" decoding="async"></a><figcaption>17:13 · 감바 오사카 유니폼</figcaption></figure>
+              <figure><a href="assets/journal/06-post-match-concourse.webp"><img src="assets/journal/06-post-match-concourse.webp" alt="경기 뒤 통로에서 남긴 기념사진" width="930" height="1240" loading="lazy" decoding="async"></a><figcaption>17:18 · 경기 뒤 통로에서 남긴 기념사진</figcaption></figure>
+            </div>
+          </div>
+          <div class="journal-photo-group">
+            <h4>엑스포시티에서 저녁까지</h4>
+            <div class="journal-photos">
+              <figure><a href="assets/journal/06-expo-wheel.webp"><img src="assets/journal/06-expo-wheel.webp" alt="보랏빛과 초록빛으로 빛나는 대관람차" width="631" height="1120" loading="lazy" decoding="async"></a><figcaption>17:38 · 엑스포시티</figcaption></figure>
+              <figure><a href="assets/journal/06-ramen-shop.webp"><img src="assets/journal/06-ramen-shop.webp" alt="저녁에 들른 라멘집 입구" width="698" height="1240" loading="lazy" decoding="async"></a><figcaption>21:04 · 저녁에 들른 라멘집 입구</figcaption></figure>
+              <figure><a href="assets/journal/06-osaka-ramen.webp"><img src="assets/journal/06-osaka-ramen.webp" alt="고기와 파를 얹은 라멘" width="631" height="1120" loading="lazy" decoding="async"></a><figcaption>21:14 · 시내에서 라멘</figcaption></figure>
+              <figure><a href="assets/journal/06-osaka-gyoza.webp"><img src="assets/journal/06-osaka-gyoza.webp" alt="라멘과 함께 나온 교자" width="698" height="1240" loading="lazy" decoding="async"></a><figcaption>21:18 · 라멘과 함께 나온 교자</figcaption></figure>
+            </div>
+          </div>
+        </article>
+      </li>
+      <li>
+        <article class="journal-story" id="story-07">
+          <header class="journal-story-head">
+            <time datetime="2026-12-07">12/7 월</time>
+            <span>우메다 → 아리마온천 → 난바</span>
+            <h3>온천마을의 골목과 늦은 저녁의 철판</h3>
+          </header>
+          <div class="journal-spread">
+            <div class="journal-lead"><figure><a href="assets/journal/07-tenjin-steam.webp"><img src="assets/journal/07-tenjin-steam.webp" alt="아리마의 온천탑 아래 피어오르는 하얀 김" width="721" height="1280" loading="lazy" decoding="async"></a><figcaption>16:21 · 덴진 원천</figcaption></figure></div>
+            <div class="journal-prose">
+              <p>오전에는 히가시신사이바시에서 예약해 둔 진료를 받았다. 우메다 터미널에서 한신버스를 타고 오후 2시 무렵 아리마온천에 도착했다. 아리마강을 따라 걷고 다이코노유의 나무 복도로 들어섰다.</p>
+              <p>온천에서 나와 커피우유를 마시고, 골목에서 탄산 센베이와 아리마 사이다를 맛봤다. 덴진사 돌계단 근처에서는 원천에서 김이 피어올랐다. 지붕이 내려다보이는 골목을 걷고 마을을 떠나기 전 족욕탕에 발을 담갔다.</p>
+              <p>오사카로 돌아와서는 난바 거리의 불빛이 내려다보이는 창가에 앉았다. 저녁 철판 위의 고기와 채소에서 김이 올랐다.</p>
+            </div>
+          </div>
+          <div class="journal-photo-group">
+            <h4>우메다에서 아리마온천으로</h4>
+            <div class="journal-photos">
+              <figure><a href="assets/journal/07-umeda-bus-terminal.webp"><img src="assets/journal/07-umeda-bus-terminal.webp" alt="오사카 우메다 고속버스 터미널 표지와 전광판" width="960" height="1280" loading="lazy" decoding="async"></a><figcaption>12:00 · 우메다 버스 터미널</figcaption></figure>
+              <figure><a href="assets/journal/07-umeda-coach.webp"><img src="assets/journal/07-umeda-coach.webp" alt="우메다 터미널에 들어온 고속버스" width="698" height="1240" loading="lazy" decoding="async"></a><figcaption>12:42 · 우메다 터미널에 들어온 고속버스</figcaption></figure>
+              <figure><a href="assets/journal/07-arima-main-street.webp"><img src="assets/journal/07-arima-main-street.webp" alt="아리마온천에 들어서며 본 거리" width="930" height="1240" loading="lazy" decoding="async"></a><figcaption>13:58 · 아리마온천에 들어서며 본 거리</figcaption></figure>
+              <figure><a href="assets/journal/07-arima-river.webp"><img src="assets/journal/07-arima-river.webp" alt="돌이 놓인 아리마강과 강가 마을" width="960" height="1280" loading="lazy" decoding="async"></a><figcaption>14:00 · 아리마강</figcaption></figure>
+            </div>
+          </div>
+          <div class="journal-photo-group">
+            <h4>온천마을에서 보낸 오후</h4>
+            <div class="journal-photos">
+              <figure><a href="assets/journal/07-taiko-no-yu.webp"><img src="assets/journal/07-taiko-no-yu.webp" alt="다이코노유에 색깔별로 정리된 목욕복" width="960" height="1280" loading="lazy" decoding="async"></a><figcaption>14:12 · 다이코노유</figcaption></figure>
+              <figure><a href="assets/journal/07-taiko-hallway.webp"><img src="assets/journal/07-taiko-hallway.webp" alt="다이코노유의 나무 복도" width="930" height="1240" loading="lazy" decoding="async"></a><figcaption>14:19 · 다이코노유의 나무 복도</figcaption></figure>
+              <figure><a href="assets/journal/07-arima-milk.webp"><img src="assets/journal/07-arima-milk.webp" alt="온천에서 나와 마신 커피우유" width="930" height="1240" loading="lazy" decoding="async"></a><figcaption>15:46 · 온천에서 나와 마신 커피우유</figcaption></figure>
+              <figure><a href="assets/journal/07-senbei-shop.webp"><img src="assets/journal/07-senbei-shop.webp" alt="탄산 센베이를 파는 유노하나도 혼포 입구" width="721" height="1280" loading="lazy" decoding="async"></a><figcaption>16:05 · 유노하나도 혼포</figcaption></figure>
+              <figure><a href="assets/journal/07-arima-cider.webp"><img src="assets/journal/07-arima-cider.webp" alt="온천 거리에서 들어 보인 아리마 사이다 병" width="721" height="1280" loading="lazy" decoding="async"></a><figcaption>16:08 · 아리마 사이다</figcaption></figure>
+              <figure><a href="assets/journal/07-arima-skewer.webp"><img src="assets/journal/07-arima-skewer.webp" alt="아리마 골목에서 맛본 꼬치 간식" width="698" height="1240" loading="lazy" decoding="async"></a><figcaption>16:12 · 아리마 골목에서 맛본 꼬치 간식</figcaption></figure>
+              <figure><a href="assets/journal/07-tenjin-torii.webp"><img src="assets/journal/07-tenjin-torii.webp" alt="김이 오르는 원천 뒤로 이어지는 신사의 돌계단과 도리이" width="721" height="1280" loading="lazy" decoding="async"></a><figcaption>16:21 · 아리마 덴진사</figcaption></figure>
+            </div>
+          </div>
+          <div class="journal-photo-group">
+            <h4>족욕과 오사카의 저녁</h4>
+            <div class="journal-photos">
+              <figure><a href="assets/journal/07-arima-rooftops.webp"><img src="assets/journal/07-arima-rooftops.webp" alt="골목 난간 너머에 펼쳐진 아리마의 지붕" width="960" height="1280" loading="lazy" decoding="async"></a><figcaption>16:34 · 온천마을 골목</figcaption></figure>
+              <figure><a href="assets/journal/07-arima-steam-vat.webp"><img src="assets/journal/07-arima-steam-vat.webp" alt="골목의 둥근 온천 설비에서 피어오른 김" width="698" height="1240" loading="lazy" decoding="async"></a><figcaption>16:36 · 골목의 둥근 온천 설비에서 피어오른 김</figcaption></figure>
+              <figure><a href="assets/journal/07-arima-footbath.webp"><img src="assets/journal/07-arima-footbath.webp" alt="돌로 둘러싼 온천 족욕탕에 발을 담근 모습" width="721" height="1280" loading="lazy" decoding="async"></a><figcaption>16:42 · 온천 족욕</figcaption></figure>
+              <figure><a href="assets/journal/07-osaka-grill.webp"><img src="assets/journal/07-osaka-grill.webp" alt="밤거리를 내려다보는 창가에서 고기와 채소를 굽는 철판" width="721" height="1280" loading="lazy" decoding="async"></a><figcaption>19:18 · 오사카로 돌아와 먹은 저녁</figcaption></figure>
+            </div>
+          </div>
+        </article>
+      </li>
+      <li>
+        <article class="journal-story" id="story-08">
+          <header class="journal-story-head">
+            <time datetime="2026-12-08">12/8 화</time>
+            <span>우메다 → 니혼바시 → 신사이바시</span>
+            <h3>아이폰과 새 안경, 밤까지 이어진 쇼핑</h3>
+          </header>
+          <div class="journal-spread">
+            <div class="journal-lead"><figure><a href="assets/journal/08-umeda-shopping.webp"><img src="assets/journal/08-umeda-shopping.webp" alt="쇼핑백을 들고 우메다의 쇼핑몰 복도를 지나는 모습" width="960" height="1280" loading="lazy" decoding="async"></a><figcaption>14:42 · 우메다에서</figcaption></figure></div>
+            <div class="journal-prose">
+              <p>이날은 아이폰을 사고 몽벨 패딩도 골랐다. 우메다에서는 PORTER 매장에 들렀고, JINS에서 맞춘 안경을 다시 써 봤다. 쇼핑백을 든 채 지하철로 내려갔다.</p>
+              <p>저녁에는 니혼바시에서 초밥과 회를 먹었다. 식사 뒤 드러그스토어에 들어가 하나씩 고르다 보니 바구니가 금세 찼다. 늦은 시간에도 신사이바시 아케이드에는 간판 불이 켜져 있었다.</p>
+            </div>
+          </div>
+          <div class="journal-photo-group">
+            <h4>점심 뒤 안경 매장으로</h4>
+            <div class="journal-photos">
+              <figure><a href="assets/journal/08-salmon-bento.webp"><img src="assets/journal/08-salmon-bento.webp" alt="연어와 반찬이 담긴 도시락" width="698" height="1240" loading="lazy" decoding="async"></a><figcaption>12:35 · 연어와 반찬이 담긴 도시락</figcaption></figure>
+              <figure><a href="assets/journal/08-bento.webp"><img src="assets/journal/08-bento.webp" alt="오후에 나서기 전 도시락" width="698" height="1240" loading="lazy" decoding="async"></a><figcaption>12:35 · 오후에 나서기 전 도시락</figcaption></figure>
+              <figure><a href="assets/journal/08-umeda-jins.webp"><img src="assets/journal/08-umeda-jins.webp" alt="빨간 JINS 간판이 보이는 안경 매장" width="721" height="1280" loading="lazy" decoding="async"></a><figcaption>13:42 · JINS 매장</figcaption></figure>
+              <figure><a href="assets/journal/08-frames-display.webp"><img src="assets/journal/08-frames-display.webp" alt="JINS의 안경테 진열대" width="698" height="1240" loading="lazy" decoding="async"></a><figcaption>13:52 · JINS의 안경테 진열대</figcaption></figure>
+            </div>
+          </div>
+          <div class="journal-photo-group">
+            <h4>우메다에서 쇼핑</h4>
+            <div class="journal-photos">
+              <figure><a href="assets/journal/08-winter-jacket-light.webp"><img src="assets/journal/08-winter-jacket-light.webp" alt="밝은색 겨울 재킷을 입어 본 모습" width="697" height="1240" loading="lazy" decoding="async"></a><figcaption>14:15 · 밝은색 겨울 재킷을 입어 본 모습 · 영상에서</figcaption></figure>
+              <figure><a href="assets/journal/08-winter-jacket-dark.webp"><img src="assets/journal/08-winter-jacket-dark.webp" alt="옷 매장에서 검은 재킷을 입어 본 모습" width="697" height="1240" loading="lazy" decoding="async"></a><figcaption>14:16 · 옷 매장에서 검은 재킷을 입어 본 모습 · 영상에서</figcaption></figure>
+              <figure><a href="assets/journal/08-umeda-porter.webp"><img src="assets/journal/08-umeda-porter.webp" alt="PORTER 매장 앞에서 쇼핑백을 든 모습" width="960" height="1280" loading="lazy" decoding="async"></a><figcaption>15:06 · PORTER 매장</figcaption></figure>
+            </div>
+          </div>
+          <div class="journal-photo-group">
+            <h4>새 안경과 지하철</h4>
+            <div class="journal-photos">
+              <figure><a href="assets/journal/08-new-frames.webp"><img src="assets/journal/08-new-frames.webp" alt="케이스에 담긴 새 안경" width="1240" height="970" loading="lazy" decoding="async"></a><figcaption>16:00 · 케이스에 담긴 새 안경</figcaption></figure>
+              <figure><a href="assets/journal/08-umeda-glasses.webp"><img src="assets/journal/08-umeda-glasses.webp" alt="새 안경을 써 보고 찍은 사진" width="960" height="1280" loading="lazy" decoding="async"></a><figcaption>16:06 · 안경을 써 본 날</figcaption></figure>
+              <figure><a href="assets/journal/08-osaka-subway.webp"><img src="assets/journal/08-osaka-subway.webp" alt="계단 위에서 내려다본 오사카 지하철 승강장" width="960" height="1280" loading="lazy" decoding="async"></a><figcaption>16:32 · 오사카 지하철</figcaption></figure>
+            </div>
+          </div>
+          <div class="journal-photo-group">
+            <h4>저녁 식사와 드러그스토어</h4>
+            <div class="journal-photos">
+              <figure><a href="assets/journal/08-evening-sushi.webp"><img src="assets/journal/08-evening-sushi.webp" alt="나무 접시에 나온 초밥" width="698" height="1240" loading="lazy" decoding="async"></a><figcaption>18:55 · 나무 접시에 나온 초밥</figcaption></figure>
+              <figure><a href="assets/journal/08-evening-sashimi.webp"><img src="assets/journal/08-evening-sashimi.webp" alt="저녁에 나온 모둠회" width="698" height="1240" loading="lazy" decoding="async"></a><figcaption>18:55 · 저녁에 나온 모둠회</figcaption></figure>
+              <figure><a href="assets/journal/08-drugstore-entrance.webp"><img src="assets/journal/08-drugstore-entrance.webp" alt="불이 켜진 드러그스토어 입구" width="698" height="1240" loading="lazy" decoding="async"></a><figcaption>19:39 · 불이 켜진 드러그스토어 입구</figcaption></figure>
+              <figure><a href="assets/journal/08-drugstore-basket.webp"><img src="assets/journal/08-drugstore-basket.webp" alt="드러그스토어에서 고른 물건을 담은 바구니" width="698" height="1240" loading="lazy" decoding="async"></a><figcaption>20:47 · 드러그스토어에서 고른 물건을 담은 바구니</figcaption></figure>
+              <figure><a href="assets/journal/08-night-arcade.webp"><img src="assets/journal/08-night-arcade.webp" alt="밤에도 사람이 오가는 오사카의 아케이드" width="698" height="1240" loading="lazy" decoding="async"></a><figcaption>21:54 · 밤에도 사람이 오가는 오사카의 아케이드</figcaption></figure>
+            </div>
+          </div>
+        </article>
+      </li>
+      <li>
+        <article class="journal-story" id="story-09">
+          <header class="journal-story-head">
+            <time datetime="2026-12-09">12/9 수</time>
+            <span>오사카 → 고베 → 간사이공항</span>
+            <h3>고베규를 먹고 항구까지 걸었다</h3>
+          </header>
+          <div class="journal-spread">
+            <div class="journal-lead"><figure><a href="assets/journal/09-kobe-beef-table.webp"><img src="assets/journal/09-kobe-beef-table.webp" alt="철판 앞에서 함께 본 A5 고베규" width="1280" height="960" loading="lazy" decoding="async"></a><figcaption>13:34 · 철판 앞에서 함께 본 A5 고베규</figcaption></figure></div>
+            <div class="journal-prose">
+              <p>오전에 오사카에서 나와 산노미야에 닿았다. 산노미야 상점가를 지나 이쿠타 신사로 향했다. 붉은 도리이를 본 뒤 철판 앞에 나란히 앉았다. 나무판에 올라온 A5 고베규는 마블링이 선명했고, 구워 나온 고베규가 이날 가장 맛있었던 한 끼였다.</p>
+              <p>점심 뒤 모토마치 아케이드와 난킨마치의 홍등을 지나 항구 쪽으로 걸었다. 포트타워를 보고 메리켄파크에 들렀다. 고베항 지진 메모리얼파크에는 기울어진 가로등과 무너진 안벽이 남아 있었다. 물 위로 붉은 배가 지나가고 반대편에 하버랜드의 관람차가 보였다.</p>
+              <p>JR 고베역에서 오사카로 돌아왔다. 니혼바시에서 장어덮밥을 먹고, 밤 11시 49분 무렵에는 간사이공항 제1터미널 안내판 앞에 서 있었다.</p>
+            </div>
+          </div>
+          <div class="journal-photo-group">
+            <h4>산노미야에서 고베규까지</h4>
+            <div class="journal-photos">
+              <figure><a href="assets/journal/09-osaka-subway-start.webp"><img src="assets/journal/09-osaka-subway-start.webp" alt="고베로 가기 전 오사카 지하철" width="960" height="1280" loading="lazy" decoding="async"></a><figcaption>11:23 · 고베로 가기 전 오사카 지하철</figcaption></figure>
+              <figure><a href="assets/journal/09-sannomiya-arcade.webp"><img src="assets/journal/09-sannomiya-arcade.webp" alt="산노미야 상점가" width="721" height="1280" loading="lazy" decoding="async"></a><figcaption>12:24 · 산노미야 상점가</figcaption></figure>
+              <figure><a href="assets/journal/09-ikuta-shrine.webp"><img src="assets/journal/09-ikuta-shrine.webp" alt="이쿠타 신사의 붉은 도리이" width="721" height="1280" loading="lazy" decoding="async"></a><figcaption>13:09 · 이쿠타 신사의 붉은 도리이</figcaption></figure>
+              <figure><a href="assets/journal/09-kobe-beef-marbling.webp"><img src="assets/journal/09-kobe-beef-marbling.webp" alt="나무판에 올린 고베규의 마블링" width="721" height="1280" loading="lazy" decoding="async"></a><figcaption>13:32 · 나무판에 올린 고베규의 마블링</figcaption></figure>
+              <figure><a href="assets/journal/09-kobe-beef-seared.webp"><img src="assets/journal/09-kobe-beef-seared.webp" alt="철판에서 구워 낸 고베규" width="721" height="1280" loading="lazy" decoding="async"></a><figcaption>13:45 · 철판에서 구워 낸 고베규</figcaption></figure>
+            </div>
+          </div>
+          <div class="journal-photo-group">
+            <h4>난킨마치와 고베항</h4>
+            <div class="journal-photos">
+              <figure><a href="assets/journal/09-motomachi-arcade.webp"><img src="assets/journal/09-motomachi-arcade.webp" alt="모토마치 상점가 입구" width="721" height="1280" loading="lazy" decoding="async"></a><figcaption>14:30 · 모토마치 상점가 입구</figcaption></figure>
+              <figure><a href="assets/journal/09-nankinmachi-lanterns.webp"><img src="assets/journal/09-nankinmachi-lanterns.webp" alt="난킨마치 광장의 붉은 등" width="721" height="1280" loading="lazy" decoding="async"></a><figcaption>14:34 · 난킨마치 광장의 붉은 등</figcaption></figure>
+              <figure><a href="assets/journal/09-kobe-port-tower.webp"><img src="assets/journal/09-kobe-port-tower.webp" alt="하늘 아래 붉게 솟은 고베 포트타워" width="721" height="1280" loading="lazy" decoding="async"></a><figcaption>14:54 · 하늘 아래 붉게 솟은 고베 포트타워</figcaption></figure>
+              <figure><a href="assets/journal/09-earthquake-memorial.webp"><img src="assets/journal/09-earthquake-memorial.webp" alt="고베항 지진 메모리얼파크에 보존된 가로등" width="721" height="1280" loading="lazy" decoding="async"></a><figcaption>15:05 · 고베항 지진 메모리얼파크에 보존된 가로등</figcaption></figure>
+              <figure><a href="assets/journal/09-kobe-boat.webp"><img src="assets/journal/09-kobe-boat.webp" alt="하버랜드 앞을 지나는 붉은 배" width="1280" height="721" loading="lazy" decoding="async"></a><figcaption>15:18 · 하버랜드 앞을 지나는 붉은 배</figcaption></figure>
+              <figure><a href="assets/journal/09-mosaic-wheel.webp"><img src="assets/journal/09-mosaic-wheel.webp" alt="모자이크 대관람차" width="721" height="1280" loading="lazy" decoding="async"></a><figcaption>15:46 · 모자이크 대관람차</figcaption></figure>
+              <figure><a href="assets/journal/09-harborland-umie.webp"><img src="assets/journal/09-harborland-umie.webp" alt="유리 지붕이 덮인 하버랜드 우미에 통로" width="721" height="1280" loading="lazy" decoding="async"></a><figcaption>16:03 · 유리 지붕이 덮인 하버랜드 우미에 통로</figcaption></figure>
+            </div>
+          </div>
+          <div class="journal-photo-group">
+            <h4>오사카로 돌아와 공항으로</h4>
+            <div class="journal-photos">
+              <figure><a href="assets/journal/09-jr-kobe-platform.webp"><img src="assets/journal/09-jr-kobe-platform.webp" alt="오사카로 돌아가는 길의 JR 고베역" width="721" height="1280" loading="lazy" decoding="async"></a><figcaption>17:17 · 오사카로 돌아가는 길의 JR 고베역</figcaption></figure>
+              <figure><a href="assets/journal/09-osaka-eel-dinner.webp"><img src="assets/journal/09-osaka-eel-dinner.webp" alt="오사카 니혼바시에서 먹은 장어덮밥" width="721" height="1280" loading="lazy" decoding="async"></a><figcaption>18:37 · 오사카 니혼바시에서 먹은 장어덮밥</figcaption></figure>
+              <figure><a href="assets/journal/09-kansai-terminal-one.webp"><img src="assets/journal/09-kansai-terminal-one.webp" alt="밤에 다시 찾은 간사이공항 제1터미널" width="721" height="1280" loading="lazy" decoding="async"></a><figcaption>23:49 · 밤에 다시 찾은 간사이공항 제1터미널</figcaption></figure>
+            </div>
+          </div>
+        </article>
+      </li>
+      <li>
+        <article class="journal-story" id="story-10">
+          <header class="journal-story-head">
+            <time datetime="2026-12-10">12/10 목</time>
+            <span>간사이공항 → 인천</span>
+            <h3>떠나기 전, 공항에서 먹은 마지막 라멘</h3>
+          </header>
+          <div class="journal-spread">
+            <div class="journal-lead"><figure><a href="assets/journal/10-airport-waiting-bench.webp"><img src="assets/journal/10-airport-waiting-bench.webp" alt="공항 벤치에서 탑승을 기다리며" width="721" height="1280" loading="lazy" decoding="async"></a><figcaption>00:52 · 공항 벤치에서 탑승을 기다리며</figcaption></figure></div>
+            <div class="journal-prose">
+              <p>날짜가 바뀐 뒤에도 간사이공항 제1터미널에 있었다. 환급 안내가 보이는 복도를 지나 카무쿠라에서 라멘을 먹었다. 차슈와 달걀을 얹은 그릇이 이번 여행에서 마지막으로 남긴 음식 사진이었다.</p>
+              <p>라멘을 먹고 나서는 벤치에 앉아 가방을 곁에 두고 탑승을 기다렸다. 간사이에서 인천으로 돌아오는 새벽 비행으로 여행을 마쳤다.</p>
+            </div>
+          </div>
+          <p class="small muted">공항에서 남긴 사진 6장과 짧은 영상 2장면을 담았다. 마지막 묶음은 같은 날 사진의 디테일을 확대해 담았다.</p>
+          <div class="journal-photo-group">
+            <h4>자정이 지난 공항</h4>
+            <div class="journal-photos">
+              <figure><a href="assets/journal/10-refund-corridor.webp"><img src="assets/journal/10-refund-corridor.webp" alt="환급 안내가 보이는 간사이공항 복도" width="721" height="1280" loading="lazy" decoding="async"></a><figcaption>00:20 · 환급 안내가 보이는 간사이공항 복도</figcaption></figure>
+              <figure><a href="assets/journal/10-last-ramen.webp"><img src="assets/journal/10-last-ramen.webp" alt="카무쿠라 라멘의 차슈와 달걀" width="721" height="1280" loading="lazy" decoding="async"></a><figcaption>00:41 · 카무쿠라 라멘의 차슈와 달걀</figcaption></figure>
+              <figure><a href="assets/journal/10-ramen-and-drink.webp"><img src="assets/journal/10-ramen-and-drink.webp" alt="라멘 한 그릇과 음료" width="721" height="1280" loading="lazy" decoding="async"></a><figcaption>00:41 · 라멘 한 그릇과 음료</figcaption></figure>
+              <figure><a href="assets/journal/10-terminal-food-hall.webp"><img src="assets/journal/10-terminal-food-hall.webp" alt="공항 식당가 앞에 잠시 앉아" width="960" height="1280" loading="lazy" decoding="async"></a><figcaption>00:52 · 공항 식당가 앞에 잠시 앉아</figcaption></figure>
+              <figure><a href="assets/journal/10-waiting-with-bags.webp"><img src="assets/journal/10-waiting-with-bags.webp" alt="벤치에 놓인 여행 가방" width="960" height="1280" loading="lazy" decoding="async"></a><figcaption>00:52 · 벤치에 놓인 여행 가방</figcaption></figure>
+            </div>
+          </div>
+          <div class="journal-photo-group">
+            <h4>탑승을 기다리며</h4>
+            <div class="journal-photos">
+              <figure><a href="assets/journal/10-waiting-video-wide.webp"><img src="assets/journal/10-waiting-video-wide.webp" alt="출발을 기다리는 공항 식당가" width="780" height="1040" loading="lazy" decoding="async"></a><figcaption>00:52 · 출발을 기다리는 공항 식당가 · 영상에서</figcaption></figure>
+              <figure><a href="assets/journal/10-waiting-video-close.webp"><img src="assets/journal/10-waiting-video-close.webp" alt="가방 곁에서 휴대전화를 보는 모습" width="780" height="1040" loading="lazy" decoding="async"></a><figcaption>00:52 · 가방 곁에서 휴대전화를 보는 모습 · 영상에서</figcaption></figure>
+            </div>
+          </div>
+          <div class="journal-photo-group">
+            <h4>공항과 라멘의 디테일</h4>
+            <div class="journal-photos">
+              <figure><a href="assets/journal/10-refund-overhead.webp"><img src="assets/journal/10-refund-overhead.webp" alt="머리 위의 공항 환급 표지" width="1194" height="1280" loading="lazy" decoding="async"></a><figcaption>00:20 · 머리 위의 공항 환급 표지 · 사진 디테일</figcaption></figure>
+              <figure><a href="assets/journal/10-cash-refund-desk.webp"><img src="assets/journal/10-cash-refund-desk.webp" alt="환급 카운터의 로고" width="1280" height="1211" loading="lazy" decoding="async"></a><figcaption>00:20 · 환급 카운터의 로고 · 사진 디테일</figcaption></figure>
+              <figure><a href="assets/journal/10-ramen-egg.webp"><img src="assets/journal/10-ramen-egg.webp" alt="라멘 위의 달걀과 빨간 숟가락" width="1132" height="1280" loading="lazy" decoding="async"></a><figcaption>00:41 · 라멘 위의 달걀과 빨간 숟가락 · 사진 디테일</figcaption></figure>
+              <figure><a href="assets/journal/10-ramen-worktop.webp"><img src="assets/journal/10-ramen-worktop.webp" alt="라멘과 음료를 놓은 나무 테이블" width="1280" height="1065" loading="lazy" decoding="async"></a><figcaption>00:41 · 라멘과 음료를 놓은 나무 테이블 · 사진 디테일</figcaption></figure>
+              <figure><a href="assets/journal/10-terminal-ceiling.webp"><img src="assets/journal/10-terminal-ceiling.webp" alt="벤치 위로 이어지는 곡선 천장 조명" width="1280" height="1113" loading="lazy" decoding="async"></a><figcaption>00:52 · 벤치 위로 이어지는 곡선 천장 조명 · 사진 디테일</figcaption></figure>
+              <figure><a href="assets/journal/10-terminal-souvenirs.webp"><img src="assets/journal/10-terminal-souvenirs.webp" alt="식당가를 마주한 공항 과자 광고" width="1280" height="1031" loading="lazy" decoding="async"></a><figcaption>00:52 · 식당가를 마주한 공항 과자 광고 · 사진 디테일</figcaption></figure>
+              <figure><a href="assets/journal/10-bench-luggage-detail.webp"><img src="assets/journal/10-bench-luggage-detail.webp" alt="벤치 옆에 내려놓은 가방" width="1280" height="897" loading="lazy" decoding="async"></a><figcaption>00:52 · 벤치 옆에 내려놓은 가방 · 사진 디테일</figcaption></figure>
+              <figure><a href="assets/journal/10-terminal-restaurant-sign.webp"><img src="assets/journal/10-terminal-restaurant-sign.webp" alt="새벽 식당가 간판" width="1280" height="756" loading="lazy" decoding="async"></a><figcaption>00:52 · 새벽 식당가 간판 · 사진 디테일</figcaption></figure>
+            </div>
+          </div>
+        </article>
+      </li>
+    </ol>
+  </section>
+
+  <section id="route-map" class="route-map" aria-labelledby="route-heading">
+    <div class="section-head"><h2 id="route-heading">여행 방문지 지도</h2></div>
+    <div class="route-dates" id="route-dates" role="group" aria-label="전체 또는 날짜별 방문지"></div>
+    <div class="route-layout">
+      <div class="route-visual">
+        <div id="visit-map" class="visit-map" role="region" aria-label="방문지 지도"></div>
+        <p id="route-note" class="route-note" role="status">핀을 누르면 장소 이름과 Google 지도 링크를 볼 수 있어요.</p>
+        <noscript><p class="route-note">여행 일지와 날짜별 기록에서 방문지를 확인할 수 있어요.</p></noscript>
+      </div>
+      <div class="route-panel">
+        <h3 id="route-name" aria-live="polite">방문한 장소</h3>
+        <ul id="route-stops" class="route-stops" aria-label="방문 장소"></ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="travel-details">
+    <section id="itinerary" aria-labelledby="itinerary-heading">
+      <div class="section-head"><h2 id="itinerary-heading">날짜별로 다닌 곳</h2></div>
+      <nav class="day-index" id="tabs" aria-label="일정 날짜 이동">
+        <a href="#d1203" data-date="2026-12-03">12/3 목</a>
+        <a href="#d1204" data-date="2026-12-04">12/4 금</a>
+        <a href="#d1205" data-date="2026-12-05">12/5 토</a>
+        <a href="#d1206" data-date="2026-12-06">12/6 일</a>
+        <a href="#d1207" data-date="2026-12-07">12/7 월</a>
+        <a href="#d1208" data-date="2026-12-08">12/8 화</a>
+        <a href="#d1209" data-date="2026-12-09">12/9 수</a>
+        <a href="#d1210" data-date="2026-12-10">12/10 목</a>
+      </nav>
+
+    <details class="day" id="d1203" data-date="2026-12-03">
+      <summary><div class="date"><b>3</b><span>목</span></div><div><div class="sum-title">간사이에 도착한 밤</div><div class="sum-sub">인천공항 · KE737 · 간사이공항</div></div></summary>
+      <div class="day-body">
+        <ul class="tl">
+          <li><span class="t">저녁</span>인천공항 T2에서 간사이행 KE737</li>
+          <li><span class="t">23:18</span>간사이공항 짐 찾는 곳에서 도착 사진</li>
+          <li><span class="t">23:28</span>제1터미널 통로를 지나 오사카 시내로 이동</li>
+        </ul>
+        <div class="voucher" id="voucher-redroof">
+          <div class="v-head"><span>당시 체크인 안내 · Trip.com</span><span class="badge">예약 완료</span></div>
+          <div class="v-hotel">Red Roof Inn &amp; Suites Osaka Namba Nipponbashi<br><span>레드 루프 인 &amp; 스위트 오사카 난바 니혼바시</span></div>
+          <table>
+            <tr><th>체크인<br>Check-in</th><td>12/3 (목) 15:00~12/4 (금) 02:00</td></tr>
+            <tr><th>체크아웃<br>Check-out</th><td>12/4 (금) 05:00~11:00</td></tr>
+          </table>
+          <div class="v-jp">予約済みです。チェックインをお願いします。<br><span>예약했어요. 체크인 부탁드려요.</span></div>
+          <div class="small muted">주소 2-7-9 Nipponbashi, Chuo-ku · ☎ <a href="tel:+81665857030">+81-6-6585-7030</a><br>Trip.com 고객센터 (해외에서) <a href="tel:+82269178777">+82-2-6917-8777</a> · 예약번호와 PIN은 Trip.com 앱/메일에서 확인</div>
+        </div>
+        <div class="stay">🛏 <b>레드 루프 인 난바 니혼바시</b></div>
+      </div>
+    </details>
+
+    <details class="day" id="d1204" data-date="2026-12-04">
+      <summary><div class="date"><b>4</b><span>금</span></div><div><div class="sum-title">우메다와 RoboNext</div><div class="sum-sub">난바 · 오사카 베이 · 크리스마스 마켓</div></div></summary>
+      <div class="day-body">
+        <ul class="tl">
+          <li><span class="t">00:54</span>난바 골목을 지나 레드 루프 인으로</li>
+          <li><span class="t">11:52</span>우메다 왈도르프 아스토리아</li>
+          <li><span class="t">14:02</span>인텍스 오사카 RoboNext 관람 → 오사카 베이 산책</li>
+          <li><span class="t">16:38</span>왈도르프 객실에서 본 노을</li>
+          <li><span class="t">18:54</span>스카이빌딩 크리스마스트리 → 저녁 야키니쿠 → 한큐 멘즈 앞 거리 공연</li>
+        </ul>
+        <div class="stay">🛏 <b>왈도르프 아스토리아 오사카</b></div>
+      </div>
+    </details>
+
+    <details class="day" id="d1205" data-date="2026-12-05">
+      <summary><div class="date"><b>5</b><span>토</span></div><div><div class="sum-title">나라 당일치기</div><div class="sum-sub">나라공원 · 도다이지 니가쓰도 · 도톤보리</div></div></summary>
+      <div class="day-body">
+        <ul class="tl">
+          <li><span class="t">10:22</span>왈도르프 창가 조식 → 큐베 J2에 들름</li>
+          <li><span class="t">14:08</span>긴테쓰나라역 주변 → 나라공원 사슴</li>
+          <li><span class="t">14:59</span>도다이지 난다이몬 → 니가쓰도 노을과 단풍길</li>
+          <li><span class="t">저녁</span>오사카로 돌아와 철판 요리와 도톤보리 강변 산책</li>
+        </ul>
+        <div class="stay">숙박 <b>Cuvée J2 Hotel Osaka</b> · 예약 완료</div>
+      </div>
+    </details>
+
+    <details class="day" id="d1206" data-date="2026-12-06">
+      <summary><div class="date"><b>6</b><span>일</span></div><div><div class="sum-title">감바 오사카 홈경기</div><div class="sum-sub">스이타 · 엑스포시티 · 신사이바시</div></div></summary>
+      <div class="day-body">
+        <ul class="tl">
+          <li><span class="t">13:37</span>파나소닉 스타디움 스이타 도착</li>
+          <li><span class="t">14:35</span>홈 서포터석의 응원 깃발</li>
+          <li><span class="t">15:00</span>감바 오사카 vs 요코하마 F. 마리노스</li>
+          <li><span class="t">17:38</span>엑스포시티 관람차의 야경</li>
+          <li><span class="t">저녁</span>신사이바시 숙소 → 라멘과 교자</li>
+        </ul>
+        <div class="alert ok"><b>홈경기 관람 완료</b> · 감바 오사카 서포터석</div>
+        <div class="small"><a href="https://www.jleague-ticket.jp/club/go/">J리그 티켓 · 감바 오사카 ↗</a> · <a href="https://www.gamba-osaka.net/gameinfo/index/no/1048/">감바 오사카 공식 경기 정보 ↗</a> · <a href="https://www.gamba-osaka.net/c/stadium/rule_entrance.html">입장·대기열 안내 ↗</a></div>
+        <div class="stay">숙박 <b>아파트먼트 호텔 11 신사이바시 7</b></div>
+      </div>
+    </details>
+
+    <details class="day" id="d1207" data-date="2026-12-07">
+      <summary><div class="date"><b>7</b><span>월</span></div><div><div class="sum-title">아리마온천 당일치기</div><div class="sum-sub">우메다 고속버스 · 다이코노유 · 족욕</div></div></summary>
+      <div class="day-body">
+        <ul class="tl">
+          <li><span class="t">오전</span>히가시신사이바시에서 예약한 진료</li>
+          <li><span class="t">13:54</span>우메다에서 한신버스를 타고 아리마온천 도착</li>
+          <li><span class="t">14:12</span>다이코노유 → 온천마을 골목과 덴진 원천</li>
+          <li><span class="t">16:42</span>족욕 뒤 오사카로 돌아옴</li>
+          <li><span class="t">19:18</span>난바에서 철판 저녁</li>
+        </ul>
+        <div class="stay">숙박 <b>아파트먼트 호텔 11 신사이바시 7</b></div>
+      </div>
+    </details>
+
+    <details class="day" id="d1208" data-date="2026-12-08">
+      <summary><div class="date"><b>8</b><span>화</span></div><div><div class="sum-title">오사카 쇼핑</div><div class="sum-sub">우메다 · 니혼바시 저녁 · 신사이바시 드러그스토어</div></div></summary>
+      <div class="day-body">
+        <ul class="tl">
+          <li><span class="t">낮</span>아이폰 구매 · PORTER · 몽벨 패딩 · JINS 안경</li>
+          <li><span class="t">18:55</span>니혼바시에서 초밥과 회</li>
+          <li><span class="t">저녁</span>드러그스토어 쇼핑 → 신사이바시 아케이드</li>
+        </ul>
+        <div class="stay">숙박 <b>아파트먼트 호텔 11 신사이바시 7</b></div>
+      </div>
+    </details>
+
+    <details class="day" id="d1209" data-date="2026-12-09">
+      <summary><div class="date"><b>9</b><span>수</span></div><div><div class="sum-title">고베 맛집과 항구 산책</div><div class="sum-sub">산노미야 · 난킨마치 · 하버랜드 · 밤 공항 도착</div></div></summary>
+      <div class="day-body">
+        <ul class="tl">
+          <li><span class="t">12:24</span>고베 산노미야 상점가 → 이쿠타 신사</li>
+          <li><span class="t">13:32</span>A5 고베규 철판 점심</li>
+          <li><span class="t">14:30</span>모토마치 → 난킨마치 → 메리켄파크와 지진 메모리얼파크</li>
+          <li><span class="t">15:46</span>하버랜드 모자이크 대관람차 → JR 고베역</li>
+          <li><span class="t">18:37</span>오사카 니혼바시로 돌아와 장어덮밥</li>
+          <li><span class="t">23:49</span>간사이공항 제1터미널에서 사진</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="day" id="d1210" data-date="2026-12-10">
+      <summary><div class="date"><b>10</b><span>목</span></div><div><div class="sum-title">간사이공항에서 인천으로</div><div class="sum-sub">공항에서 마지막 라멘 · 새벽 귀국</div></div></summary>
+      <div class="day-body">
+        <ul class="tl">
+          <li><span class="t">00:20</span>간사이공항 제1터미널 환급 카운터 앞</li>
+          <li><span class="t">00:41</span>카무쿠라 라멘 → 식당가 벤치에서 탑승 대기</li>
+          <li><span class="t">예약 시각</span>대한항공 KE738 · 02:15 간사이 출발 → 04:05 인천 도착</li>
+        </ul>
+      </div>
+    </details>
+
+
+    </section>
+
+    <section id="info" aria-labelledby="info-heading">
+      <div class="section-head"><h2 id="info-heading">여행에 이용한 예약과 교통</h2></div>
+      <h3>항공편</h3>
+      <div class="grid two">
+        <div class="card">
+          <div class="label">가는 편 · 대한항공 KE737 <span class="badge">발권 완료</span></div>
+          <div class="big">12/3(목) 20:55 → 22:40</div>
+          <div class="small muted">인천 T2 → 간사이 T1 · 1시간 45분</div>
+        </div>
+        <div class="card">
+          <div class="label">오는 편 · 대한항공 KE738 <span class="badge">발권 완료</span></div>
+          <div class="big">12/10(목) 02:15 → 04:05</div>
+          <div class="small muted">간사이 T1 → 인천 T2 · 1시간 50분</div>
+        </div>
+      </div>
+      <p class="small muted">항공편에 표시된 시각은 예약 기준이다. 12월 10일 새벽 비행을 위해 9일 밤에 간사이공항으로 이동했다.</p>
+
+      <h3>숙소</h3>
+      <div class="card">
+        <table>
+          <tr><th>밤</th><th>숙소</th><th>지역</th></tr>
+          <tr><td>12/3 목</td><td>레드 루프 인 &amp; 스위트 오사카 난바 니혼바시 <span class="badge">예약 완료</span><br><span class="small muted">체크인 12/3 15:00~12/4 02:00 · 체크아웃 11:00까지 · <a href="#voucher-redroof" onclick="document.getElementById('d1203').open=true">체크인 안내 보기</a></span> <a class="map" href="https://www.google.com/maps/search/?api=1&query=Red+Roof+Inn+%26+Suites+Osaka+Namba+Nipponbashi">지도 ↗</a></td><td>난바</td></tr>
+          <tr><td>12/4 금</td><td>왈도르프 아스토리아 오사카 <span class="badge">예약 완료</span><br><span class="small muted">체크인 15:00부터 · 체크아웃 12:00까지</span> <a class="map" href="https://www.google.com/maps/search/?api=1&query=Waldorf+Astoria+Osaka">지도 ↗</a></td><td>우메다</td></tr>
+          <tr><td>12/5 토</td><td>Cuvée J2 Hotel Osaka <span class="badge">예약 완료</span><br><span class="small muted">체크인 15:00부터 · 체크아웃 11:00까지 · 체크인 전·체크아웃 후 짐 보관 가능</span> <a class="map" href="https://www.google.com/maps/search/?api=1&query=Cuvee+J2+Hotel+Osaka">지도 ↗</a></td><td>신사이바시</td></tr>
+          <tr><td>12/6–8</td><td>아파트먼트 호텔 11 신사이바시 7 <span class="badge">예약 완료</span><br><span class="small muted">12/6 16:00부터 셀프 체크인 · 12/9 10:00까지 체크아웃</span></td><td>신사이바시</td></tr>
+          <tr><td>12/9 수</td><td>밤에 간사이공항 도착 · 10일 새벽 귀국</td><td>–</td></tr>
+        </table>
+      </div>
+
+      <h3>사진으로 확인한 이동</h3>
+      <div class="card small">
+        <table>
+          <tr><td><b>12/5</b></td><td>긴테쓰나라역에서 나라공원으로</td></tr>
+          <tr><td><b>12/7</b></td><td>오사카 우메다에서 한신버스로 아리마온천</td></tr>
+          <tr><td><b>12/9</b></td><td>산노미야에서 고베항까지 걸은 뒤 JR 고베역에서 오사카로</td></tr>
+          <tr><td><b>12/10</b></td><td>간사이 T1에서 인천 T2로 귀국</td></tr>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <div class="reference-grid">
+    <section id="check">
+      <div class="section-head"><h2>출발 전에 챙긴 것</h2></div>
+      <div class="card">
+        <ul class="check" id="checklist">
+          <li><input type="checkbox" id="c1"><label for="c1">여권 (두 사람 모두, 유효기간 확인)</label></li>
+          <li><input type="checkbox" id="c2"><label for="c2">Visit Japan Web QR 캡처 (두 사람 모두)</label></li>
+          <li><input type="checkbox" id="c3"><label for="c3">Visit Japan Web 첫 숙소를 레드 루프 인으로 수정</label></li>
+          <li><input type="checkbox" id="c6"><label for="c6">신사이바시 숙소 예약 확인 · 12/6~12/9</label></li>
+          <li><input type="checkbox" id="c14"><label for="c14">감바 오사카 12/6 경기 입장 QR 2장 발권</label></li>
+          <li><input type="checkbox" id="c15"><label for="c15">일본 7일 eSIM 등록 (로밍도깨비 메일의 QR 사용)</label></li>
+          <li><input type="checkbox" id="c7"><label for="c7">대한항공 좌석 지정 · 온라인 체크인</label></li>
+          <li><input type="checkbox" id="c8"><label for="c8">엔화 현금 (숙박세 · 시장)</label></li>
+          <li><input type="checkbox" id="c9"><label for="c9">110V 돼지코 어댑터</label></li>
+          <li><input type="checkbox" id="c10"><label for="c10">겉옷 (12월 초 약 7~15℃)</label></li>
+          <li><input type="checkbox" id="c11"><label for="c11">교통카드(ICOCA 등) 또는 모바일 결제</label></li>
+          <li><input type="checkbox" id="c12"><label for="c12">상비약 (일본 반입 가능한 성분인지 확인)</label></li>
+        </ul>
+        <p class="small muted" style="margin:10px 0 0">체크 표시는 이 기기에만 저장돼요.</p>
+      </div>
+    </section>
+
+    <section id="phrases">
+      <div class="section-head"><h2>바로 쓰는 일본어</h2></div>
+      <div class="card">
+        <div class="phrase">
+          <div class="jp"><span lang="ja">深夜1時頃に到着します。</span><button type="button" class="copy">복사</button></div>
+          <div class="pronunciation">신야 이치지 고로니 토오차쿠 시마스.</div>
+          <div class="ko">밤 1시쯤 도착해요 (호텔)</div>
+        </div>
+        <div class="phrase">
+          <div class="jp"><span lang="ja">荷物を預かってもらえますか？</span><button type="button" class="copy">복사</button></div>
+          <div class="pronunciation">니모츠오 아즈캇테 모라에마스카?</div>
+          <div class="ko">짐을 맡아 주실 수 있나요?</div>
+        </div>
+        <div class="phrase">
+          <div class="jp"><span lang="ja">ここに行きたいです。</span><button type="button" class="copy">복사</button></div>
+          <div class="pronunciation">코코니 이키타이 데스.</div>
+          <div class="ko">여기에 가고 싶어요 (지도 보여주며)</div>
+        </div>
+        <div class="phrase">
+          <div class="jp"><span lang="ja">二人です。</span><button type="button" class="copy">복사</button></div>
+          <div class="pronunciation">후타리 데스.</div>
+          <div class="ko">두 명이에요 (식당)</div>
+        </div>
+        <div class="phrase">
+          <div class="jp"><span lang="ja">お会計お願いします。</span><button type="button" class="copy">복사</button></div>
+          <div class="pronunciation">오카이케이 오네가이시마스.</div>
+          <div class="ko">계산해 주세요</div>
+        </div>
+        <div class="phrase">
+          <div class="jp"><span lang="ja">カードは使えますか？</span><button type="button" class="copy">복사</button></div>
+          <div class="pronunciation">카아도와 츠카에마스카?</div>
+          <div class="ko">카드 되나요?</div>
+        </div>
+        <div class="phrase">
+          <div class="jp"><span lang="ja">免税できますか？</span><button type="button" class="copy">복사</button></div>
+          <div class="pronunciation">멘제이 데키마스카?</div>
+          <div class="ko">면세 되나요?</div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <footer>오사카 여행 시즌 2 · 2026년 12월 3–10일</footer>
+</main>
+
+<script>
+(function(){
+  // 일본 시간 기준 오늘 날짜
+  var now = new Date();
+  var jst = new Date(now.getTime() + (now.getTimezoneOffset() + 540) * 60000);
+  var pad = function(n){ return (n < 10 ? '0' : '') + n; };
+  var today = jst.getFullYear() + '-' + pad(jst.getMonth() + 1) + '-' + pad(jst.getDate());
+  document.addEventListener('DOMContentLoaded', function() {
+    var mapElement = document.getElementById('visit-map');
+    var dateButtons = document.getElementById('route-dates');
+    var heading = document.getElementById('route-name');
+    var visitList = document.getElementById('route-stops');
+    var status = document.getElementById('route-note');
+    var map = null;
+    var pins = null;
+    var places = {
+      airport: ['간사이공항 제1터미널', 'Kansai International Airport Terminal 1', 34.4354, 135.2443],
+      namba: ['난바', 'Namba, Osaka', 34.6662, 135.5005],
+      incheon: ['인천공항 제2터미널', 'Incheon International Airport Terminal 2', 37.4685, 126.4339],
+      redRoof: ['레드 루프 인 난바', 'Red Roof Inn & Suites Osaka Namba Nipponbashi', 34.6649, 135.5052],
+      waldorf: ['왈도르프 아스토리아 오사카', 'Waldorf Astoria Osaka', 34.7024, 135.4916],
+      intex: ['인텍스 오사카', 'INTEX Osaka', 34.6377, 135.4191],
+      sky: ['우메다 스카이빌딩', 'Umeda Sky Building', 34.7053, 135.4897],
+      cuvee: ['큐베 J2 호텔', 'Cuvee J2 Hotel Osaka by Onko Chishin', 34.6761, 135.5055],
+      osakaNamba: ['긴테쓰 오사카난바역', 'Osaka-Namba Station, Osaka', 34.6671, 135.4996],
+      kintetsuNara: ['긴테쓰나라역', 'Kintetsu Nara Station', 34.6844, 135.8288],
+      naraPark: ['나라공원', 'Nara Park, Nara', 34.6850, 135.8432],
+      todaiji: ['도다이지', 'Todai-ji, Nara', 34.6889, 135.8398],
+      nigatsudo: ['도다이지 니가쓰도', 'Todai-ji Nigatsudo, Nara', 34.6892, 135.8441],
+      dotonbori: ['도톤보리 강변', 'Dotonbori Ebisu Bridge, Osaka', 34.6691, 135.5012],
+      expo: ['반파쿠키넨코엔역', 'Bampaku-kinen-koen Station, Suita', 34.8065, 135.5304],
+      stadium: ['파나소닉 스타디움 스이타', 'Panasonic Stadium Suita', 34.8031, 135.5383],
+      expoCity: ['엑스포시티', 'EXPOCITY, Suita', 34.8049, 135.5326],
+      shinsaibashi: ['히가시신사이바시', 'Higashishinsaibashi, Chuo Ward, Osaka', 34.6744, 135.5038],
+      arima: ['아리마온천', 'Arima Onsen, Kobe', 34.7985, 135.2472],
+      umedaBus: ['우메다 고속버스 터미널', 'Hankyu Highway Bus Osaka Umeda Terminal', 34.7057, 135.4979],
+      taikoNoYu: ['다이코노유', 'Taiko-no-yu, Arima, Kobe', 34.7979, 135.2512],
+      arimaTenjin: ['덴진 원천', 'Tenjin Sengen, Arima, Kobe', 34.7971, 135.2487],
+      umedaShopping: ['우메다 쇼핑', 'Grand Front Osaka', 34.7045, 135.4947],
+      nipponbashi: ['오사카 니혼바시', 'Nipponbashi, Chuo Ward, Osaka', 34.6674, 135.5054],
+      sannomiya: ['산노미야 상점가', 'Sannomiya Center Gai, Kobe', 34.6923, 135.1938],
+      ikuta: ['이쿠타 신사', 'Ikuta Shrine, Kobe', 34.6943, 135.1907],
+      motomachi: ['모토마치 상점가', 'Kobe Motomachi Shopping Street', 34.6889, 135.1896],
+      nankinmachi: ['난킨마치', 'Nankinmachi, Kobe', 34.6883, 135.1880],
+      meriken: ['메리켄파크 · 포트타워', 'Meriken Park, Kobe', 34.6835, 135.1875],
+      earthquake: ['고베항 지진 메모리얼파크', 'Port of Kobe Earthquake Memorial Park', 34.6839, 135.1901],
+      mosaic: ['하버랜드 모자이크', 'Kobe Harborland umie Mosaic', 34.6797, 135.1845],
+      kobeStation: ['JR 고베역', 'JR Kobe Station, Kobe', 34.6792, 135.1782],
+    };
+    var visits = [
+      ['03', '목', '인천 · 간사이공항', ['incheon', 'airport']],
+      ['04', '금', '난바 · 우메다 · 오사카 베이', ['namba', 'redRoof', 'waldorf', 'intex', 'sky']],
+      ['05', '토', '오사카 · 나라', ['waldorf', 'cuvee', 'osakaNamba', 'kintetsuNara', 'naraPark', 'todaiji', 'nigatsudo', 'dotonbori']],
+      ['06', '일', '감바 오사카 홈경기', ['cuvee', 'expo', 'stadium', 'expoCity', 'shinsaibashi']],
+      ['07', '월', '아리마온천', ['shinsaibashi', 'umedaBus', 'arima', 'taikoNoYu', 'arimaTenjin', 'dotonbori']],
+      ['08', '화', '우메다 · 니혼바시', ['umedaShopping', 'nipponbashi', 'shinsaibashi']],
+      ['09', '수', '고베 · 오사카 · 간사이공항', ['shinsaibashi', 'sannomiya', 'ikuta', 'motomachi', 'nankinmachi', 'meriken', 'earthquake', 'mosaic', 'kobeStation', 'nipponbashi', 'airport']],
+      ['10', '목', '간사이공항 · 인천', ['airport', 'incheon']],
+    ];
+    var allPlaces = Array.from(new Set(visits.flatMap(function(day) { return day[3]; })));
+    var overview = ['all', '', '전체 방문지 · ' + allPlaces.length + '곳', allPlaces];
+
+    if (window.L) {
+      map = L.map(mapElement, {scrollWheelZoom: false, zoomControl: false, fadeAnimation: false, minZoom: 4, maxZoom: 19});
+      L.control.zoom({zoomInTitle: '확대', zoomOutTitle: '축소'}).addTo(map);
+      pins = L.featureGroup().addTo(map);
+      var tiles = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+        referrerPolicy: 'strict-origin-when-cross-origin',
+        maxZoom: 19
+      }).addTo(map);
+      tiles.on('tileerror', function() {
+        status.textContent = '배경 지도를 불러오지 못해도 핀이나 방문 장소 목록에서 Google 지도를 열 수 있어요.';
+      });
+      tiles.on('tileload', function() {
+        status.textContent = '핀을 누르면 장소 이름과 Google 지도 링크를 볼 수 있어요.';
+      });
+    } else {
+      mapElement.hidden = true;
+      status.textContent = '방문 장소를 누르면 Google 지도가 열려요.';
+    }
+
+    function googleLink(name, label) {
+      var link = document.createElement('a');
+      link.href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(name);
+      link.textContent = label;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      return link;
+    }
+
+    var dateControls = new Map();
+    var pinIcon = map && L.divIcon({className: 'visit-pin', iconSize: [17, 17], iconAnchor: [8, 8], popupAnchor: [0, -9]});
+
+    function showVisits(day) {
+      var date = day[0];
+      var isOverview = date === 'all';
+      dateControls.forEach(function(button, key) {
+        button.setAttribute('aria-pressed', String(key === date));
+      });
+      heading.textContent = isOverview ? day[2] : '12/' + Number(date) + ' · ' + day[2];
+      visitList.replaceChildren();
+      visitList.classList.toggle('is-overview', isOverview);
+      visitList.scrollTop = 0;
+      if (pins) pins.clearLayers();
+      var bounds = map && L.latLngBounds([]);
+
+      day[3].forEach(function(key) {
+        var place = places[key];
+        var label = place[0];
+        var query = place[1];
+        var item = document.createElement('li');
+        visitList.appendChild(item);
+        if (!map) {
+          item.appendChild(googleLink(query, label));
+          return;
+        }
+
+        var popup = document.createElement('div');
+        var popupTitle = document.createElement('strong');
+        popupTitle.textContent = label;
+        popup.append(popupTitle, googleLink(query, 'Google 지도에서 열기 ↗'));
+        var coordinates = [place[2], place[3]];
+        var pin = L.marker(coordinates, {icon: pinIcon, title: label, alt: label}).addTo(pins);
+        pin.bindPopup(popup);
+        // Keep the Kansai places readable in the overview. Incheon is selectable from the list.
+        if (!isOverview || key !== 'incheon') bounds.extend(coordinates);
+
+        var button = document.createElement('button');
+        button.type = 'button';
+        button.textContent = label;
+        button.setAttribute('aria-pressed', 'false');
+        item.appendChild(button);
+        button.addEventListener('click', function() {
+          map.setView(pin.getLatLng(), Math.max(map.getZoom(), 16), {animate: false});
+          pin.openPopup();
+        });
+        pin.on('popupopen', function() {
+          button.setAttribute('aria-pressed', 'true');
+          pin.getElement().classList.add('is-selected');
+        });
+        pin.on('popupclose', function() {
+          button.setAttribute('aria-pressed', 'false');
+          var element = pin.getElement();
+          if (element) element.classList.remove('is-selected');
+        });
+      });
+
+      if (bounds) map.fitBounds(bounds, {padding: [28, 28], maxZoom: 16});
+    }
+
+    [overview].concat(visits).forEach(function(day) {
+      var button = document.createElement('button');
+      button.type = 'button';
+      if (day === overview) {
+        button.textContent = '전체';
+      } else {
+        button.textContent = '12/' + Number(day[0]);
+        var weekday = document.createElement('small');
+        weekday.textContent = day[1];
+        button.appendChild(weekday);
+      }
+      button.addEventListener('click', function() { showVisits(day); });
+      dateControls.set(day[0], button);
+      dateButtons.appendChild(button);
+    });
+    showVisits(overview);
+  });
+
+  // 오늘 일정 펼치고 표시
+  var days = document.querySelectorAll('details.day');
+  var found = false;
+  days.forEach(function(d){
+    if (d.dataset.date === today) {
+      d.open = true; d.classList.add('is-today'); found = true;
+      var t = d.querySelector('.sum-title'); if (t) t.insertAdjacentHTML('beforeend', '<span class="badge">오늘</span>');
+    }
+  });
+  if (!found && days.length && today < '2026-12-03') days[0].open = true;
+  document.querySelectorAll('#tabs a[data-date]').forEach(function(a){
+    if (a.dataset.date === today) a.classList.add('today');
+  });
+
+  // 탭 누르면 해당 날짜 펼치기
+  document.querySelectorAll('#tabs a').forEach(function(a){
+    a.addEventListener('click', function(){
+      var el = document.querySelector(a.getAttribute('href'));
+      if (el && el.tagName === 'DETAILS') el.open = true;
+    });
+  });
+
+  // 체크리스트 저장 (이 기기에만)
+  var KEY = 'osaka2026-check';
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch(e) {}
+  document.querySelectorAll('#checklist input').forEach(function(cb){
+    cb.checked = !!saved[cb.id];
+    cb.addEventListener('change', function(){
+      saved[cb.id] = cb.checked;
+      try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch(e) {}
+    });
+  });
+
+  // 일본어 복사
+  document.querySelectorAll('#phrases .copy').forEach(function(b){
+    b.addEventListener('click', function(){
+      var text = b.parentElement.querySelector('[lang="ja"]').textContent.trim();
+      var done = function(){ b.textContent = '복사됨'; setTimeout(function(){ b.textContent = '복사'; }, 1200); };
+      if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, function(){});
+    });
+  });
+})();
+</script>
+</body>
+</html>
